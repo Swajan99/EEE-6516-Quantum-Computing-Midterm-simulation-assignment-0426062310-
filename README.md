@@ -12,7 +12,8 @@ Personal parameters: pair |Ψ⁻⟩, b = 3π/8, N = 4000 shots, seed 87735, gate
 | `midterm.ipynb` | Same code, one task per cell |
 | `eee6516_helpers.py` | Course helper module, needed by the script |
 | `output.txt` | Output of `python midterm.py` |
-| `figures/` | Plots and circuit drawings made by the script |
+| `S_vs_b`, `error_vs_N`, `S_vs_noise` (`.pdf`, `.png`) | Plots made by the script |
+| `circuit` (`.pdf`, `.png`), `circuit_*.txt` | Circuit drawings made by the script |
 
 ## How to re-run
 
@@ -23,7 +24,8 @@ python midterm.py
 ```
 
 The script prints the package versions and every seed (87735 to 87794, 60 Aer runs),
-reproduces every number in `output.txt`, and rewrites the `figures/` folder.
+reproduces every number in `output.txt`, and writes fresh copies of all plots
+and circuit drawings into a `figures/` folder next to the script.
 For the notebook, use Kernel > Restart Kernel and Run All Cells.
 
 ## Versions used
