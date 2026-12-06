@@ -1,0 +1,85 @@
+﻿Python      3.12.16
+Qiskit      2.6.2
+Qiskit Aer  0.18.4
+NumPy       2.5.5
+seed        87735
+Matplotlib  3.11.2
+0426062310 | family C | Psi- | b = 3pi/8 | N = 4000 | p = 0.02
+all keys below are q0 q1 (Alice's bit first)
+
+[Task 1] hand formula E(a,b) = -cos(a-b),  S(b) = -2(cos b + sin b)
+  E(a0,b0) = -0.382683   P(same) = 0.308658
+  E(a0,b1) = -0.382683   P(same) = 0.308658
+  E(a1,b0) = -0.923880   P(same) = 0.038060
+  E(a1,b1) = +0.923880   P(same) = 0.961940
+  S(3pi/8) = -2.613126,  |S|-2 = 0.613126,  |S|/(2sqrt2) = 0.923880
+  predicted SE(S) at N=4000: 0.02236  -> expected (|S|-2)/SE = 27.4
+
+[Task 2] circuits and exact check (Statevector, textbook order)
+  <01|pair> = +0.707107  (imag +0e+00)
+  <10|pair> = -0.707107  (imag +0e+00)
+  text drawings of the 4 circuits -> figures/circuit_*.txt
+  (a0,b0) P = {'00': 0.154329, '01': 0.345671, '10': 0.345671, '11': 0.154329}  E_sv = -0.382683  E_hand = -0.382683  diff = +0.0e+00
+  (a0,b1) P = {'00': 0.154329, '01': 0.345671, '10': 0.345671, '11': 0.154329}  E_sv = -0.382683  E_hand = -0.382683  diff = +0.0e+00
+  (a1,b0) P = {'00': 0.01903, '01': 0.48097, '10': 0.48097, '11': 0.01903}  E_sv = -0.923880  E_hand = -0.923880  diff = -1.1e-16
+  (a1,b1) P = {'00': 0.48097, '01': 0.01903, '10': 0.01903, '11': 0.48097}  E_sv = +0.923880  E_hand = +0.923880  diff = +1.1e-16
+  S_sv = -2.613126   S_hand = -2.613126   diff = -4.4e-16
+
+[Task 3] sampled run at b = 3pi/8, N = 4000, p = 0
+    (a0,b0) seed 87735  counts {'00': 608, '01': 1344, '10': 1391, '11': 657}
+    (a0,b1) seed 87736  counts {'00': 619, '01': 1363, '10': 1419, '11': 599}
+    (a1,b0) seed 87737  counts {'00': 78, '01': 1882, '10': 1970, '11': 70}
+    (a1,b1) seed 87738  counts {'00': 1927, '01': 75, '10': 83, '11': 1915}
+  E(a0,b0) = -0.3675 +/- 0.0146   predicted -0.3827   z = +1.04
+  E(a0,b1) = -0.3910 +/- 0.0146   predicted -0.3827   z = -0.57
+  E(a1,b0) = -0.9260 +/- 0.0061   predicted -0.9239   z = -0.35
+  E(a1,b1) = +0.9210 +/- 0.0061   predicted +0.9239   z = -0.48
+  S = -2.6055 +/- 0.0224   predicted -2.6131   z = +0.34   seeds [87735, 87736, 87737, 87738]
+  |S| exceeds 2 by 27.1 standard errors
+
+  b scan, b = k pi/8, N = 4000 per setting, p = 0
+  k=0: S = -1.9885 +/- 0.0224  predicted -2.0000  z = +0.51  (|S|-2)/SE = -0.5  seeds [87739, 87740, 87741, 87742]  (zero spread predicted for ['a0,b0', 'a0,b1'])
+         observed E(a0,b0) = -1.0000
+         observed E(a0,b1) = -1.0000
+  k=1: S = -2.6535 +/- 0.0224  predicted -2.6131  z = -1.81  (|S|-2)/SE = +29.2  seeds [87743, 87744, 87745, 87746]
+  k=2: S = -2.8255 +/- 0.0224  predicted -2.8284  z = +0.13  (|S|-2)/SE = +36.9  seeds [87747, 87748, 87749, 87750]
+  k=3: S = -2.5800 +/- 0.0224  predicted -2.6131  z = +1.48  (|S|-2)/SE = +25.9  seeds [87751, 87752, 87753, 87754]
+  k=4: S = -2.0040 +/- 0.0224  predicted -2.0000  z = -0.18  (|S|-2)/SE = +0.2  seeds [87755, 87756, 87757, 87758]  (zero spread predicted for ['a1,b0', 'a1,b1'])
+         observed E(a1,b0) = -1.0000
+         observed E(a1,b1) = +1.0000
+  k=5: S = -1.0525 +/- 0.0224  predicted -1.0824  z = +1.34  (|S|-2)/SE = -42.4  seeds [87759, 87760, 87761, 87762]
+  k=6: S = +0.0015 +/- 0.0224  predicted -0.0000  z = +0.07  (|S|-2)/SE = -89.4  seeds [87763, 87764, 87765, 87766]
+
+[Task 3] error of S against N at b = 3pi/8, p = 0
+  N=  100: S = -2.4800 +/- 0.1414  |S - S_pred| = 0.1331 (0.94 SE)  seeds [87767, 87768, 87769, 87770]
+  N= 1000: S = -2.5880 +/- 0.0447  |S - S_pred| = 0.0251 (0.56 SE)  seeds [87771, 87772, 87773, 87774]
+  N=10000: S = -2.6070 +/- 0.0141  |S - S_pred| = 0.0061 (0.43 SE)  seeds [87775, 87776, 87777, 87778]
+
+[Task 4] S at b = 3pi/8 against error rate, N = 4000
+  r=0.000: S = -2.5845 +/- 0.0224  exact -2.6131  z = +1.28  (|S|-2)/SE = +26.1  seeds [87779, 87780, 87781, 87782]
+  r=0.010: S = -2.4705 +/- 0.0236  exact -2.4675  z = -0.13  (|S|-2)/SE = +20.0  seeds [87783, 87784, 87785, 87786]
+  r=0.020: S = -2.3390 +/- 0.0246  exact -2.3287  z = -0.42  (|S|-2)/SE = +13.8  seeds [87787, 87788, 87789, 87790]
+  r=0.040: S = -2.0615 +/- 0.0263  exact -2.0704  z = +0.34  (|S|-2)/SE = +2.3  seeds [87791, 87792, 87793, 87794]
+  exact sweep (exact_probabilities, no shots), b = 3pi/8
+     r        S       |S|/|S(r=0)|   |S| lost   ratio to r-0.02
+   0.00  -2.61313      1.0000                         
+   0.02  -2.32865      0.8911     0.2845        0.8911
+   0.04  -2.07041      0.7923     0.2582        0.8891
+   0.06  -1.83642      0.7028     0.2340        0.8870
+   0.08  -1.62484      0.6218     0.2116        0.8848
+   0.10  -1.43392      0.5487     0.1909        0.8825
+   0.12  -1.26202      0.4830     0.1719        0.8801
+   0.14  -1.10759      0.4239     0.1544        0.8776
+   0.16  -0.96920      0.3709     0.1384        0.8751
+  |S| = 2 at r ~ 0.0460
+  same crossing for every scan angle (exact):
+    b = 0pi/8: |S(0)| = 2.0000  crossing r ~ 0.0000
+    b = 1pi/8: |S(0)| = 2.6131  crossing r ~ 0.0495
+    b = 2pi/8: |S(0)| = 2.8284  crossing r ~ 0.0612
+    b = 3pi/8: |S(0)| = 2.6131  crossing r ~ 0.0460
+    b = 4pi/8: |S(0)| = 2.0000  crossing r ~ 0.0000
+    b = 5pi/8: |S(0)| = 1.0824  crossing none
+    b = 6pi/8: |S(0)| = 0.0000  crossing none
+
+60 Aer runs, seeds 87735 to 87794
+plots written to the figures folder beside this file
