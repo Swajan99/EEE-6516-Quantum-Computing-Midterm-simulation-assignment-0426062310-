@@ -8,7 +8,7 @@ Personal parameters: pair |Ψ⁻⟩, b = 3π/8, N = 4000 shots, seed 87735, gate
 
 | File | Purpose |
 |---|---|
-| `midterm.py` | Main script: runs Tasks 1–4, prints every number, writes the figures |
+| `midterm.py` | Main script: runs Tasks 1-4, prints every number, writes the figures |
 | `midterm.ipynb` | Same code, one task per cell |
 | `eee6516_helpers.py` | Course helper module, needed by the script |
 | `output.txt` | Output of `python midterm.py` |
@@ -30,4 +30,5 @@ For the notebook, use Kernel > Restart Kernel and Run All Cells.
 
 ## Versions used
 
-Python 3.12.16, Qiskit 2.6.2, Qiskit Aer 0.18.4, NumPy 2.5.5, Matplotlib 3.11.2.
+Course environment: Python 3.12.16, Qiskit 2.5.2, Qiskit Aer 0.17.2, NumPy 2.5.3,
+Matplotlib 3.11.2 (`pylatexenc` is also needed for the circuit drawing).
