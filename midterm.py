@@ -13,6 +13,8 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.colors import to_hex
+from matplotlib.patches import Circle
 from qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister
 from qiskit.circuit import Parameter
 from qiskit.quantum_info import Statevector
@@ -111,7 +113,20 @@ def draw_circuit():                         # Figure 1, symbolic angles a and b
     with plt.rc_context({"font.family": "STIXGeneral", "mathtext.fontset": "stix"}):
         fig = qc.draw(output="mpl", style=style, cregbundle=False,
                       plot_barriers=False, initial_state=False)
-        for t in fig.axes[0].texts:         # wire labels
+        ax = fig.axes[0]
+        for p in ax.patches:                # CNOT target as in the handout:
+            if isinstance(p, Circle) and p.get_radius() > 0.15:   # open circle
+                p.set_facecolor("#FFFFFF")
+                x0, y0 = p.center
+                r = p.get_radius()
+                for ln in ax.lines:         # with a black plus across it
+                    if to_hex(ln.get_color()) == "#ffffff":
+                        ln.set_color("#000000")
+                        if ln.get_xdata()[0] == ln.get_xdata()[1]:
+                            ln.set_ydata([y0 - r, y0 + r])
+                        else:
+                            ln.set_xdata([x0 - r, x0 + r])
+        for t in ax.texts:                  # wire labels
             if t.get_text() == "${alice}$":
                 t.set_text(r"$q_0$ (Alice)")
             elif t.get_text() == "${bob}$":
